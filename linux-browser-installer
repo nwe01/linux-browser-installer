@@ -216,6 +216,16 @@ install_chrome()
 	do_chroot "apt install -y google-chrome-stable"
 }
 
+install_firefox()
+{
+    do_chroot "apt install -y firefox-esr"
+}
+
+deinstall_firefox()
+{
+    do_chroot "apt remove -y firefox-esr"
+}
+
 deinstall_chrome()
 {
 	do_chroot "apt remove -y google-chrome-stable"
@@ -399,8 +409,8 @@ deinstall_browser()
 
 usage()
 {
-	echo "Usage: $0 install <brave|chrome|edge|vivaldi|opera>"
-	echo "       $0 deinstall <brave|chrome|edge|vivaldi|opera>"
+	echo "Usage: $0 install <brave|chrome|firefox|edge|vivaldi|opera>"
+	echo "       $0 deinstall <brave|chrome|firefox|edge|vivaldi|opera>"
 	echo "       $0 chroot <create|upgrade|delete>"
 	echo "       $0 symlink <icons|themes>"
 	exit 1
@@ -418,7 +428,7 @@ while [ $# -gt 0 ]; do
 	case "$1" in
 	install)
 		case $2 in
-		brave|chrome|edge|vivaldi|opera)
+		brave|chrome|firefox|edge|vivaldi|opera)
 			browser=$2
 			install_browser ${browser}
 			exit 0
@@ -431,7 +441,7 @@ while [ $# -gt 0 ]; do
 		;;
 	deinstall)
 		case $2 in
-		brave|chrome|edge|vivaldi|opera)
+		brave|chrome|firefox|edge|vivaldi|opera)
 			browser=$2
 			deinstall_browser ${browser}
 			exit 0
